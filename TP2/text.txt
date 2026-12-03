@@ -1,5 +1,13 @@
+<<<<<<< HEAD:TP2/text.txt
 Bonjour tout le monde
 Bienvenue au groupe
 Python est interessant
 Voici un autre groupe
 Au revoir
+=======
+Bonjour tout le monde
+Bienvenue au groupe
+Python est interessant
+Voici un autre groupe
+Au revoir
+>>>>>>> 90aaa6f (Update Python project files):text.txt

@@ -3,8 +3,9 @@
 
 import sys
 
-if len(sys.argv) >= 1:
-    if sys.argv[1] == "-n": 
+if len(sys.argv) >= 2:
+    if sys.argv[1] == "-n":
+        show_numbers = True 
         if len(sys.argv) >= 4:
             motif = sys.argv[2]
             filename = sys.argv[3]     
@@ -12,6 +13,7 @@ if len(sys.argv) >= 1:
             print("Usage: python fqdo.py <motif> <filename>")
             sys.exit(1)
     else:
+        show_numbers = False
         if len(sys.argv) >= 3:
             motif = sys.argv[1]
             filename = sys.argv[2]     
@@ -28,7 +30,7 @@ opened_file.close()
 
 for number, line in enumerate(read_file.splitlines(), 1):
     if motif in line:
-        if sys.argv[1] == "-n":
+        if show_numbers:
             print(f"{number}: {line}")
         else:
             print(line)
