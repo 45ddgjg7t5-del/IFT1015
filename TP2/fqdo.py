@@ -36,9 +36,21 @@ if position != -1:
     before = motif[:position]
     after = motif[position + 2:]
 
+#Check if the motif contains ",," and split it into two parts if it does    
+position_or = motif.find(",,")
+if position_or != -1:
+    before_or = motif[:position_or]
+    after_or = motif[position_or + 2:]
+
 #Search for the motif in the file and print the lines that contain it
 for number, line in enumerate(read_file.splitlines(), 1):
-    if position != -1:
+    if position_or != -1:
+        if line.find(before_or) >= 0 or line.find(after_or) >= 0:
+            if show_numbers:
+                print(f"{number}: {line}")
+            else:
+                print(line)
+    elif position != -1:
         if line.find(before) >= 0 and line.find(after) >= 0 and line.find(before) < line.find(after):
             if show_numbers:
                 print(f"{number}: {line}")
