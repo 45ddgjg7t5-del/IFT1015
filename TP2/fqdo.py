@@ -3,6 +3,7 @@
 
 import sys
 
+#Check if the user provided the correct number of arguments
 if len(sys.argv) >= 2:
     if sys.argv[1] == "-n":
         show_numbers = True 
@@ -23,18 +24,33 @@ if len(sys.argv) >= 2:
 else:
     print("Usage: python fqdo.py <motif> <filename>")
     sys.exit(1)
-    
+
+#Open the file and read its contents    
 opened_file = open(filename, "r")
 read_file = opened_file.read()
 opened_file.close()
 
+#Check if the motif contains ".." and split it into two parts if it does
+position = motif.find("..")
+if position != -1:
+    before = motif[:position]
+    after = motif[position + 2:]
+
+#Search for the motif in the file and print the lines that contain it
 for number, line in enumerate(read_file.splitlines(), 1):
-    if motif in line:
-        if show_numbers:
-            print(f"{number}: {line}")
-        else:
-            print(line)
-        
+    if position != -1:
+        if line.find(before) >= 0 and line.find(after) >= 0 and line.find(before) < line.find(after):
+            if show_numbers:
+                print(f"{number}: {line}")
+            else:
+                print(line)
+    else:    
+        if motif in line:
+            if show_numbers:
+                print(f"{number}: {line}")
+            else:
+                print(line)
+            
 
     
         
