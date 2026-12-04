@@ -34,6 +34,7 @@ if len(sys.argv) >= 2:
         print("  -n : Affiche les numeros de ligne")
         print("  -v : Affiche la version du programme")
         print("  -h : Affiche l'aide du programme")
+        print("**les options ne sont pas nécessaires, mais doivent etre placées avant le motif**")
         print("----------------------------------------------------")
         sys.exit(0)
         
