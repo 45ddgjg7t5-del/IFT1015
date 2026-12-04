@@ -20,10 +20,10 @@ if len(sys.argv) >= 2:
             sys.exit(1)
     
     elif sys.argv[1] == "-v":
-        print("-----------------------------------------")
+        print("----------------------------------------------------")
         print("FQDO - Find Quick and Dirty Occurrences")
         print("fqdo.py - Version 1.0 par Jonathan Audet (20373865)")
-        print("-----------------------------------------")
+        print("----------------------------------------------------")
         sys.exit(0)
         
     else:
