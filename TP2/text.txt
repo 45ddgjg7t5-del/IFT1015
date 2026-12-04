@@ -13,3 +13,6 @@ Python is interesting
 I enjoy programming
 Hello world
 Python and programming
+abc..def
+abc/def
+abcdef

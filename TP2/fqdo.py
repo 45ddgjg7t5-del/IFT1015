@@ -1,12 +1,16 @@
 #Jonathan Audet (20373865)
 #fqdo.py
 
+#Module sys permet d'acceder aux arguments de la ligne de commande
 import sys
 
-#Check if the user provided the correct number of arguments
-if len(sys.argv) >= 2:
-    
-    if sys.argv[1] == "-n":
+#------------------------------------------------------------
+
+#Verifie qu'on a assez d'arguments lorsqu'on entre la commande
+if len(sys.argv) >= 2: 
+                                                                             
+    #Verifie si l'option -n est presente et ajuste les variables en consequence
+    if sys.argv[1] == "-n":                                                          
         show_numbers = True 
         if len(sys.argv) >= 4:
             motif = sys.argv[2]
@@ -27,39 +31,48 @@ if len(sys.argv) >= 2:
 else:
     print("Usage: python fqdo.py <motif> <filename>")
     sys.exit(1)
+    
+#------------------------------------------------------------
 
-#Open the file and read its contents    
+#Ouvre le fichier et lit son contenu 
 opened_file = open(filename, "r")
 read_file = opened_file.read()
 opened_file.close()
 
-#Check if the motif contains ".." and split it into two parts if it does
+#Verifie si motif contient un des operateurs (.. ou ,,) et les separe en deux parties si oui 
 position = motif.find("..")
 if position != -1:
     before = motif[:position]
     after = motif[position + 2:]
-
-#Check if the motif contains ",," and split it into two parts if it does    
+    
 position_or = motif.find(",,")
 if position_or != -1:
     before_or = motif[:position_or]
     after_or = motif[position_or + 2:]
-
-#--------------------------------------------
+    
+#-------------------------------------------------------------
+#Verifie si motif contient (/), et verifie les caracteres qui suivent pour les ajouter a motif_final, en ignorant les doubles slashes (//)
+#Exemple: motif = grou/..pe --> motif_final = grou..pe et si motif = grou//pe --> motif_final = grou/pe
 
 motif_final = ""
+
+#si on doit ignorer le caractere suivant (ex: / ou .), on met skip_next a True et on l'ignore dans le prochain loop de la boucle
 skip_next = False
 
+#chaque caractere lui est alloué un index 
 for index, char in enumerate(motif):
 
+    
     if skip_next:
         skip_next = False
         continue
 
     if char == "/":
         
+        #verifie que ce n'est pas le dernier caractere du motif
         if index + 1 < len(motif):
             
+            #si prochain caractere est un slash, on l'ajoute a motif_final, sinon on ajoute le caractere suivant
             if motif[index + 1] == "/":
                 motif_final += "/"
             else:
@@ -67,7 +80,8 @@ for index, char in enumerate(motif):
             skip_next = True
         
         continue
-
+    
+    #verifie que ce n'est pas le dernier caractere du motif et que les prochains caracteres sont un operateur (.. ou ,,)
     if index + 1 < len(motif):
         
         if motif[index:index + 2] == "..":
@@ -80,12 +94,18 @@ for index, char in enumerate(motif):
             skip_next = True
             continue
 
-    motif_final += char      
+    motif_final += char  
+    
+print(motif_final)
+print(position)
+print(position_or)        
                     
-                    
-#Search for the motif in the file and print the lines that contain it
+#-------------------------------------------------------------                                     
+#Cherche le motif dans le fichier et affiche les lignes correspondantes, avec ou sans numeros de ligne selon l'option -n
+
 for number, line in enumerate(read_file.splitlines(), 1):
     
+    #Verifie d'abord qu'il y a un operateur (,,) valide, et verifie qu'il y ait au moins une des deux partie du motif (before ou after)
     if position_or != -1:
         
         if line.find(before_or) >= 0 or line.find(after_or) >= 0:
@@ -95,6 +115,7 @@ for number, line in enumerate(read_file.splitlines(), 1):
             else:
                 print(line)
     
+    #Verifie ensuite qu'il y a un operateur (..) valide, et verifie que les deux parties du motif (before et after) soit bien présentes et que before apparaisse avant after
     elif position != -1:
         
         if line.find(before) >= 0 and line.find(after) >= 0 and line.find(before) < line.find(after):
@@ -104,6 +125,7 @@ for number, line in enumerate(read_file.splitlines(), 1):
             else:
                 print(line)
     
+    #Verifie ensuite si le motif final est dans la ligne (déduit plus haut)
     else:    
         
         if motif_final in line:
@@ -112,3 +134,5 @@ for number, line in enumerate(read_file.splitlines(), 1):
                 print(f"{number}: {line}")
             else:
                 print(line) 
+                
+#------------------------------------------------------------------
