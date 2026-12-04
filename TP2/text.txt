@@ -16,3 +16,6 @@ Python and programming
 abc..def
 abc/def
 abcdef
+abc,def
+abc/def
+abcdef
