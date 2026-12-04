@@ -30,7 +30,7 @@ if len(sys.argv) >= 2:
     #Verifie si l'option -v est presente et affiche la version du programme
     elif sys.argv[1] == "-v":
         
-        if len(sys.argv) > 2:
+        if len(sys.argv) > 4:
             print("ERREUR: Trop d'arguments")
             print("Usage: python fqdo.py [-n] <motif> <filename>")
             sys.exit(1)
@@ -44,7 +44,7 @@ if len(sys.argv) >= 2:
     #Verifie si l'option -h est presente et affiche l'aide du programme
     elif sys.argv[1] == "-h":
         
-        if len(sys.argv) > 2:
+        if len(sys.argv) > 4:
             print("ERREUR: Trop d'arguments")
             print("Usage: python fqdo.py [-n] <motif> <filename>")
             sys.exit(1)
