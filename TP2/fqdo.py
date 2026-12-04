@@ -95,8 +95,6 @@ if position_or != -1:
     before_or = motif_final[:position_or]
     after_or = motif_final[position_or:]
 
-print("before_or:", before_or)
-print("after_or:", after_or)
 #-------------------------------------------------------------                                     
 #Cherche le motif dans le fichier et affiche les lignes correspondantes, avec ou sans numeros de ligne selon l'option -n
 
