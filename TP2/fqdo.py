@@ -19,7 +19,7 @@ if len(sys.argv) >= 2:
             print("Usage: python fqdo.py [-n] <motif> <filename>")
             sys.exit(1)
         
-        #Verifie qu'on a assez d'arguments et assigne motif et fichier aux bons arguments    
+        #Verifie qu'on a assez d'arguments et assigne motif et filename aux bons arguments    
         if len(sys.argv) >= 4:
             motif = sys.argv[2]
             filename = sys.argv[3]     
@@ -60,7 +60,7 @@ if len(sys.argv) >= 2:
         print("----------------------------------------------------")
         sys.exit(0)
     
-    #Verifie si l'option choisie est valide (commence par - mais n'est pas -n, -v ou -h)
+    #Verifie si l'option choisie est invalide (commence par - mais n'est pas -n, -v ou -h)
     elif sys.argv[1].startswith("-"):
         print("ERREUR: Option invalide")
         print("Usage: python fqdo.py [-n] <motif> <filename>")
@@ -129,7 +129,7 @@ for index, char in enumerate(motif):
         
         continue
     
-    #verifie que ce n'est pas le dernier caractere du motif et que les prochains caracteres sont un operateur (.. ou ,,)
+    #verifie que ce n'est pas le dernier caractere du motif et si les prochains caracteres sont un operateur (.. ou ,,)
     if index + 1 < len(motif):
         
         if motif[index:index + 2] == "..":
@@ -178,7 +178,7 @@ for number, line in enumerate(read_file.splitlines(), 1):
             else:
                 print(line)
     
-    #Verifie ensuite si le motif final est dans la ligne (déduit plus haut)
+    #Verifie ensuite si le motif final (ne devrait contenir aucun operateur) est dans la ligne 
     else:    
         
         if motif_final in line:
