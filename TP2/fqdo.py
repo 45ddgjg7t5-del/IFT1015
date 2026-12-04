@@ -97,8 +97,6 @@ if position_or != -1:
 
 print("before:", before)
 print("after:", after)
-print("before_or:", before_or)
-print("after_or:", after_or)
 #-------------------------------------------------------------                                     
 #Cherche le motif dans le fichier et affiche les lignes correspondantes, avec ou sans numeros de ligne selon l'option -n
 
