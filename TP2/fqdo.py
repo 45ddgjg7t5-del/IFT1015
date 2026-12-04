@@ -11,7 +11,15 @@ if len(sys.argv) >= 2:
                                                                              
     #Verifie si l'option -n est presente et ajuste les variables en consequence
     if sys.argv[1] == "-n":                                                          
-        show_numbers = True 
+        show_numbers = True
+        
+        #Block qui verifie qu'il n'y a pas trop d'arguments entrés
+        if len(sys.argv) > 4:
+            print("ERREUR: Trop d'arguments")
+            print("Usage: python fqdo.py [-n] <motif> <filename>")
+            sys.exit(1)
+        
+        #Verifie qu'on a assez d'arguments et assigne motif et fichier aux bons arguments    
         if len(sys.argv) >= 4:
             motif = sys.argv[2]
             filename = sys.argv[3]     
@@ -19,14 +27,28 @@ if len(sys.argv) >= 2:
             print("Usage: python fqdo.py <motif> <filename>")
             sys.exit(1)
     
+    #Verifie si l'option -v est presente et affiche la version du programme
     elif sys.argv[1] == "-v":
+        
+        if len(sys.argv) > 2:
+            print("ERREUR: Trop d'arguments")
+            print("Usage: python fqdo.py [-n] <motif> <filename>")
+            sys.exit(1)
+                    
         print("----------------------------------------------------")
         print("FQDO - Find Quick and Dirty Occurrences")
         print("fqdo.py - Version 1.0 par Jonathan Audet (20373865)")
         print("----------------------------------------------------")
         sys.exit(0)
     
+    #Verifie si l'option -h est presente et affiche l'aide du programme
     elif sys.argv[1] == "-h":
+        
+        if len(sys.argv) > 2:
+            print("ERREUR: Trop d'arguments")
+            print("Usage: python fqdo.py [-n] <motif> <filename>")
+            sys.exit(1)
+                    
         print("----------------------------------------------------")
         print("FQDO - Find Quick and Dirty Occurrences")
         print("Usage: python fqdo.py <motif> <filename>")
@@ -37,8 +59,20 @@ if len(sys.argv) >= 2:
         print("**les options ne sont pas nécessaires, mais doivent etre placées avant le motif**")
         print("----------------------------------------------------")
         sys.exit(0)
-        
+    
+    #Verifie si l'option choisie est valide (commence par - mais n'est pas -n, -v ou -h)
+    elif sys.argv[1].startswith("-"):
+        print("ERREUR: Option invalide")
+        print("Usage: python fqdo.py [-n] <motif> <filename>")
+        sys.exit(1)
+            
     else:
+        
+        if len(sys.argv) > 3:
+            print("ERREUR: Trop d'arguments")
+            print("Usage: python fqdo.py [-n] <motif> <filename>")
+            sys.exit(1)
+                            
         show_numbers = False
         if len(sys.argv) >= 3:
             motif = sys.argv[1]
@@ -53,10 +87,14 @@ else:
     
 #------------------------------------------------------------
 
-#Ouvre le fichier et lit son contenu 
-opened_file = open(filename, "r")
-read_file = opened_file.read()
-opened_file.close()
+#Verifie si le fichier existe et le lit, sinon affiche un message d'erreur et quitte le programme 
+try:
+    opened_file = open(filename, "r")
+    read_file = opened_file.read()
+    opened_file.close()
+except FileNotFoundError:
+    print(f"ERREUR: Le fichier '{filename}' n'existe pas.")
+    sys.exit(1)
     
 #-------------------------------------------------------------
 #Verifie si motif contient (/), et verifie les caracteres qui suivent pour les ajouter a motif_final, en ignorant les doubles slashes (//)
@@ -105,7 +143,8 @@ for index, char in enumerate(motif):
             continue
 
     motif_final += char  
-    
+
+#si on a trouvé un operateur (.. ou ,,), on divise le motif_final en deux parties (before et after)
 if position != -1:
     before = motif_final[:position]
     after = motif_final[position:]
@@ -115,7 +154,7 @@ if position_or != -1:
     after_or = motif_final[position_or:]
 
 #-------------------------------------------------------------                                     
-#Cherche le motif dans le fichier et affiche les lignes correspondantes, avec ou sans numeros de ligne selon l'option -n
+#Cherche le motif dans le fichier et affiche les lignes correspondantes, avec ou sans numeros de ligne (-n)
 
 for number, line in enumerate(read_file.splitlines(), 1):
     
