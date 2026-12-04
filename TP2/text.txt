@@ -1,21 +1,22 @@
-Bonjour tout le monde
-Bienvenue au groupe
-Python est interessant
-Voici un autre groupe
-Au revoir
-groupe
-grou123pe
-grou ABC pe
-pe quelque chose grou
-grou123pa
-pe quelque chose grou puis encore pe
-Python is interesting
-I enjoy programming
-Hello world
-Python and programming
 abc..def
 abc/def
 abcdef
 abc,def
-abc/def
-abcdef
+abc/..def..ghi
+abc..defghi
+abc..def..ghi
+abc..def..ghijkl
+abc..def/..ghi
+abc..def..ghi
+abcXYZdef
+abc123def
+abc def
+abcdefghi
+abc/defghi
+hello world
+hello there
+world hello
+hello
+world
+
+
