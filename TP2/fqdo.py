@@ -19,6 +19,12 @@ if len(sys.argv) >= 2:
             print("Usage: python fqdo.py <motif> <filename>")
             sys.exit(1)
     
+    elif sys.argv[1] == "-v":
+        print("-------------------------------------")
+        print("FQDO - Find Quick and Dirty Occurrences")
+        print("fqdo.py - Version 1.0")
+        print("-------------------------------------")
+        
     else:
         show_numbers = False
         if len(sys.argv) >= 3:
