@@ -38,23 +38,14 @@ else:
 opened_file = open(filename, "r")
 read_file = opened_file.read()
 opened_file.close()
-
-#Verifie si motif contient un des operateurs (.. ou ,,) et les separe en deux parties si oui 
-position = motif.find("..")
-if position != -1:
-    before = motif[:position]
-    after = motif[position + 2:]
-    
-position_or = motif.find(",,")
-if position_or != -1:
-    before_or = motif[:position_or]
-    after_or = motif[position_or + 2:]
     
 #-------------------------------------------------------------
 #Verifie si motif contient (/), et verifie les caracteres qui suivent pour les ajouter a motif_final, en ignorant les doubles slashes (//)
 #Exemple: motif = grou/..pe --> motif_final = grou..pe et si motif = grou//pe --> motif_final = grou/pe
 
 motif_final = ""
+position = -1
+position_or = -1
 
 #si on doit ignorer le caractere suivant (ex: / ou .), on met skip_next a True et on l'ignore dans le prochain loop de la boucle
 skip_next = False
@@ -85,21 +76,28 @@ for index, char in enumerate(motif):
     if index + 1 < len(motif):
         
         if motif[index:index + 2] == "..":
-            position = index
+            position = len(motif_final)
             skip_next = True
             continue
 
         elif motif[index:index + 2] == ",,":
-            position_or = index
+            position_or = len(motif_final)
             skip_next = True
             continue
 
     motif_final += char  
     
-print(motif_final)
-print(position)
-print(position_or)        
-                    
+if position != -1:
+    before = motif_final[:position]
+    after = motif_final[position:]
+    
+if position_or != -1:
+    before_or = motif_final[:position_or]
+    after_or = motif_final[position_or:]
+
+print("motif_final:", motif_final)
+print("position:", position)
+print("position_or:", position_or)
 #-------------------------------------------------------------                                     
 #Cherche le motif dans le fichier et affiche les lignes correspondantes, avec ou sans numeros de ligne selon l'option -n
 
@@ -108,7 +106,7 @@ for number, line in enumerate(read_file.splitlines(), 1):
     #Verifie d'abord qu'il y a un operateur (,,) valide, et verifie qu'il y ait au moins une des deux partie du motif (before ou after)
     if position_or != -1:
         
-        if line.find(before_or) >= 0 or line.find(after_or) >= 0:
+        if before_or in line or after_or in line:
             
             if show_numbers:
                 print(f"{number}: {line}")
@@ -118,7 +116,7 @@ for number, line in enumerate(read_file.splitlines(), 1):
     #Verifie ensuite qu'il y a un operateur (..) valide, et verifie que les deux parties du motif (before et after) soit bien présentes et que before apparaisse avant after
     elif position != -1:
         
-        if line.find(before) >= 0 and line.find(after) >= 0 and line.find(before) < line.find(after):
+        if before in line and after in line and line.index(before) < line.index(after):
             
             if show_numbers:
                 print(f"{number}: {line}")
