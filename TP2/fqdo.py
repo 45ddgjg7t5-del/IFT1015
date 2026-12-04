@@ -25,6 +25,17 @@ if len(sys.argv) >= 2:
         print("fqdo.py - Version 1.0 par Jonathan Audet (20373865)")
         print("----------------------------------------------------")
         sys.exit(0)
+    
+    elif sys.argv[1] == "-h":
+        print("----------------------------------------------------")
+        print("FQDO - Find Quick and Dirty Occurrences")
+        print("Usage: python fqdo.py <motif> <filename>")
+        print("Options:")
+        print("  -n : Affiche les numeros de ligne")
+        print("  -v : Affiche la version du programme")
+        print("  -h : Affiche l'aide du programme")
+        print("----------------------------------------------------")
+        sys.exit(0)
         
     else:
         show_numbers = False
