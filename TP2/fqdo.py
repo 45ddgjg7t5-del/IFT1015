@@ -5,6 +5,7 @@ import sys
 
 #Check if the user provided the correct number of arguments
 if len(sys.argv) >= 2:
+    
     if sys.argv[1] == "-n":
         show_numbers = True 
         if len(sys.argv) >= 4:
@@ -13,6 +14,7 @@ if len(sys.argv) >= 2:
         else:
             print("Usage: python fqdo.py <motif> <filename>")
             sys.exit(1)
+    
     else:
         show_numbers = False
         if len(sys.argv) >= 3:
@@ -21,6 +23,7 @@ if len(sys.argv) >= 2:
         else:
             print("Usage: python fqdo.py <motif> <filename>")
             sys.exit(1)
+
 else:
     print("Usage: python fqdo.py <motif> <filename>")
     sys.exit(1)
@@ -42,27 +45,70 @@ if position_or != -1:
     before_or = motif[:position_or]
     after_or = motif[position_or + 2:]
 
+#--------------------------------------------
+
+motif_final = ""
+skip_next = False
+
+for index, char in enumerate(motif):
+
+    if skip_next:
+        skip_next = False
+        continue
+
+    if char == "/":
+        
+        if index + 1 < len(motif):
+            
+            if motif[index + 1] == "/":
+                motif_final += "/"
+            else:
+                motif_final += motif[index + 1]
+            skip_next = True
+        
+        continue
+
+    if index + 1 < len(motif):
+        
+        if motif[index:index + 2] == "..":
+            position = index
+            skip_next = True
+            continue
+
+        elif motif[index:index + 2] == ",,":
+            position_or = index
+            skip_next = True
+            continue
+
+    motif_final += char      
+                    
+                    
 #Search for the motif in the file and print the lines that contain it
 for number, line in enumerate(read_file.splitlines(), 1):
-    if position_or != -1:
-        if line.find(before_or) >= 0 or line.find(after_or) >= 0:
-            if show_numbers:
-                print(f"{number}: {line}")
-            else:
-                print(line)
-    elif position != -1:
-        if line.find(before) >= 0 and line.find(after) >= 0 and line.find(before) < line.find(after):
-            if show_numbers:
-                print(f"{number}: {line}")
-            else:
-                print(line)
-    else:    
-        if motif in line:
-            if show_numbers:
-                print(f"{number}: {line}")
-            else:
-                print(line)
-            
-
     
+    if position_or != -1:
         
+        if line.find(before_or) >= 0 or line.find(after_or) >= 0:
+            
+            if show_numbers:
+                print(f"{number}: {line}")
+            else:
+                print(line)
+    
+    elif position != -1:
+        
+        if line.find(before) >= 0 and line.find(after) >= 0 and line.find(before) < line.find(after):
+            
+            if show_numbers:
+                print(f"{number}: {line}")
+            else:
+                print(line)
+    
+    else:    
+        
+        if motif_final in line:
+            
+            if show_numbers:
+                print(f"{number}: {line}")
+            else:
+                print(line) 
